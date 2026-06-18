@@ -45,4 +45,8 @@ public class EmployeeController {
         service.salaryById(id);
     }
 
+    public void exportFile(String fileName) {
+        service.exportFile(fileName);
+    }
+
 }

@@ -4,6 +4,8 @@
  */
 package repository;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.util.ArrayList;
 import java.util.List;
 import model.Department;
@@ -114,5 +116,34 @@ public class EmployeeRepository {
                 return;
             }
         }
+    }
+
+    public boolean exportFile(String fileName) {
+        try {
+            BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
+            writer.write("=======Danh sách nhân viên=======");
+            writer.newLine();
+            for (Employee e : employees) {
+                writer.write(e.toString());
+                writer.newLine();
+            }
+            writer.write("=======Danh sách phòng ban=======");
+            writer.newLine();
+            for (Department d : departments) {
+                writer.write(d.toString());
+                writer.newLine();
+            }
+            writer.write("=======Danh sách vị trí=======");
+            writer.newLine();
+            for (Position p : positions) {
+                writer.write(p.toString());
+                writer.newLine();
+            }
+            writer.close();
+            return true;
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return false;
     }
 }

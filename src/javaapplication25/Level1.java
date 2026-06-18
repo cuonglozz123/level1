@@ -22,10 +22,10 @@ public class Level1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Level1 l1 = new Level1();
-
+        l1.showEmployee();
         int choose;
         do {
-            l1.showEmployee();
+
             System.out.println("========== HỆ THỐNG QUẢN LÝ NHÂN SỰ ==========\n"
                     + "1. Hiển thị danh sách nhân viên hiện tại\n"
                     + "2. Thêm mới một nhân viên\n"
@@ -62,7 +62,7 @@ public class Level1 {
                     l1.salaryById();
                     break;
                 case 8:
-                    l1.deleteEmployee();
+                    l1.exportFile();
                     break;
                 case 0:
                     System.out.println("Đã thoát chương trình");
@@ -125,7 +125,7 @@ public class Level1 {
             System.out.println("Nam kinh nghiem: ");
             experienceYears = sc.nextInt();
             sc.nextLine();
-                    
+
         } while (inputexperienceYears(experienceYears));
         Department department = new Department("D45", "Kinh Doanh");
         Position position = new Position("p43", "LeuLeu", 500000.0);
@@ -153,12 +153,20 @@ public class Level1 {
     private void showDepartment() {
         controller.showDepartment();
     }
+
     private void showPosition() {
         controller.showPosition();
     }
+
     public void salaryById() {
         System.out.println("Nhập ID nhân viên: ");
         String idEmp = sc.nextLine();
         controller.salaryById(idEmp);
+    }
+    
+    private void exportFile(){
+        System.out.println("Vui lòng nhập tên file: ");
+        String fileName = sc.nextLine();
+        controller.exportFile(fileName);
     }
 }

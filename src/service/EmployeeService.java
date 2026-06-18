@@ -59,4 +59,12 @@ public class EmployeeService {
     public void salaryById(String id) {
         employeeRepository.salaryById(id);
     }
+
+    public void exportFile(String fileName) {
+        if(employeeRepository.exportFile(fileName)==true){
+            System.out.println("Xuất thành công file có tên: "+fileName);
+        }else{
+            System.out.println("Xuất file không thành công");
+        }
+    }
 }
